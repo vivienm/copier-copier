@@ -61,8 +61,8 @@ copyright_year:
   type: "int"
   default: "{{ copyright_year | default('%Y' | strftime) }}"
   validator: >
-    {%- if not 2020 <= copyright_year <= 2100 -%}
-    You must provide a valid year between 2020 and 2100.
+    {%- if not 2000 <= copyright_year <= 2100 -%}
+    You must provide a copyright year from 2000 to 2100.
     {%- endif -%}
 
 forge:
