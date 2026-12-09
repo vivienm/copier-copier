@@ -4,13 +4,27 @@
 
 ## Quickstart
 
-First, [install Copier](https://copier.readthedocs.io/en/stable/#installation).
+First, [install Copier 9.19.1 or later](https://copier.readthedocs.io/en/stable/#installation).
 
+{% if repo_url %}
 Then, to create a new project based on this template, run the following command and fill in the form:
+{% else %}
+If you plan to update generated projects later, commit this template to Git before copying.
+
+Then, from this template's directory, run the following command and fill in the form:
+{% endif %}
 
 ```bash
+{% if repo_url %}
 copier copy '{{ repo_url }}' path/to/your/project
+{% else %}
+copier copy "$PWD" ../your-project
+{% endif %}
 ```
+
+To enable updates, initialize a Git repository in the generated project and commit its files, including `.copier-answers.yml`.
+
+Before updating, enter the generated project's directory and make sure its working tree is clean.
 
 Later, to update your project as this template evolves, run:
 
