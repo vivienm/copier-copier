@@ -1,6 +1,8 @@
 # Keep repository-specific defaults outside the shared file to avoid conflicts on self-update.
 !include copier-overrides.yml
 ---
+_min_copier_version: "9.19.1"
+
 _envops:
   trim_blocks: true
 
