@@ -17,9 +17,21 @@ project_name:
     You must provide a project name.
     {%- endif -%}
 
-project_slug:
+project_slug_pattern:
   when: false
-  default: "{{ project_name | lower | replace(' ', '-') | replace('_', '-') }}"
+  default: '^[a-z0-9]([a-z0-9-]*[a-z0-9])?\Z'
+
+project_slug:
+  help: "Project slug"
+  type: "str"
+  default: >-
+    {%- set candidate = project_name | lower | replace(' ', '-') | replace('_', '-') -%}
+    {{ candidate if candidate | regex_search(project_slug_pattern) else UNSET }}
+  validator: >
+    {%- if not project_slug | regex_search(project_slug_pattern) -%}
+    The project slug must contain only lowercase ASCII letters, digits and
+    dashes, starting and ending with a letter or digit.
+    {%- endif -%}
 
 project_description:
   help: "Project description"
