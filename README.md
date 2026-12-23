@@ -12,7 +12,7 @@ Then, to create a new project based on this template, run the following command 
 copier copy 'https://github.com/vivienm/copier-copier' path/to/your/project
 ```
 
-To enable updates, initialize a Git repository in the generated project and commit its files, including `.copier-answers.yml`.
+To enable updates, run `git init -b main` in the generated project and commit its files, including `.copier-answers.yml`.
 
 Before updating, enter the generated project's directory and make sure its working tree is clean.
 
